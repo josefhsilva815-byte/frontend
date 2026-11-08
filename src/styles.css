@@ -1,0 +1,109 @@
+body {
+    margin: 0;
+    background: #f5f7fb;
+    font-family: Arial, sans-serif;
+    color: #26384a;
+}
+
+/* Layout */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #123b66;
+    color: white;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Sidebar */
+
+.brand {
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+.brand i {
+    color: #f18b36;
+    margin-right: 10px;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 5px;
+    color: #dce7f1;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: #24527c;
+    color: white;
+}
+
+/* Navbar */
+
+.navbar-custom {
+    background: white;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e9edf2;
+}
+
+/* Cards */
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e9edf2;
+}
+
+.stat-card i {
+    color: #e9822a;
+    font-size: 22px;
+}
+
+.stat-card h3 {
+    color: #123b66;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.stat-card p {
+    color: #82909e;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .navbar-custom {
+        padding: 15px;
+    }
+
+}
