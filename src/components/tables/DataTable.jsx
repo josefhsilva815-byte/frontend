@@ -1,78 +1,54 @@
-export default function DataTable({
-    columns,
-    data,
-    loading,
-    error
-}) {
 
-    if (loading) {
-        return <p>Carregando dados...</p>;
-    }
+import RowActions from "./RowActions";
 
-    if (error) {
-        return <p className="text-danger">{error}</p>;
-    }
-
+function DataTable({ data = [], columns = [], onEdit, onDelete }) {
     return (
-
         <div className="table-responsive">
-
             <table className="table table-hover align-middle">
-
-                <thead>
-
+                <thead className="table-light">
                     <tr>
-
-                        {columns.map(column => (
-
-                            <th key={column.key}>
-                                {column.label}
-                            </th>
-
+                        {columns.map((column) => (
+                            <th key={column.key}>{column.label}</th>
                         ))}
 
+                        <th className="text-center">Ações</th>
                     </tr>
-
                 </thead>
 
                 <tbody>
-
-                    {data.length === 0 ? (
-
-                        <tr>
-                            <td colSpan={columns.length}>
-                                Nenhum registro encontrado.
-                            </td>
-                        </tr>
-
-                    ) : (
-
+                    {data.length > 0 ? (
                         data.map((item, index) => (
-
                             <tr key={item.id ?? index}>
-
-                                {columns.map(column => (
-
+                                {columns.map((column) => (
                                     <td key={column.key}>
                                         {column.render
                                             ? column.render(item)
-                                            : item[column.key] ?? "—"}
+                                            : item[column.key] ?? "-"}
                                     </td>
-
                                 ))}
 
+                                <td>
+                                    <RowActions
+                                        onEdit={() => onEdit(item)}
+                                        onDelete={() => onDelete(item)}
+                                    />
+                                </td>
                             </tr>
-
                         ))
-
+                    ) : (
+                        <tr>
+                            <td
+                                colSpan={columns.length + 1}
+                                className="text-center py-4"
+                            >
+                                Nenhum registro encontrado.
+                            </td>
+                        </tr>
                     )}
-
                 </tbody>
-
             </table>
-
         </div>
-
     );
-
 }
+
+export default DataTable;
