@@ -1,18 +1,10 @@
 import { useEffect, useState } from "react";
-
 import StatCard from "../components/dashboard/StatCard";
-
-import { cupboardOneService, cupboardTwoService }
-    from "../services/cupboardService";
-
-import { instructorService }
-    from "../services/instructorService";
-
-import { materialsService }
-    from "../services/materialsService";
+import { cupboardOneService, cupboardTwoService } from "../services/cupboardService";
+import { instructorService } from "../services/instructorService";
+import { materialsService } from "../services/materialsService";
 
 export default function Dashboard() {
-
     const [stats, setStats] = useState({
         items: 0,
         quantity: 0,
@@ -21,16 +13,13 @@ export default function Dashboard() {
     });
 
     const loadData = async () => {
-
         try {
-
             const [
                 cupboardOne,
                 cupboardTwo,
                 instructors,
                 materials
             ] = await Promise.all([
-
                 cupboardOneService.getAll(),
                 cupboardTwoService.getAll(),
                 instructorService.getAll(),

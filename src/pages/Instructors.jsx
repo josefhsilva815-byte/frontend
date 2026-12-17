@@ -4,16 +4,11 @@ import { instructorService } from "../services/instructorService.js";
 import { useAutoRefresh } from "../hooks/useAutoRefresh";
 
 export default function CupboardOne() {
-    const loader = useCallback(
-        () => instructorService.getAll(),
-        []
-    );
-
     const {
         data,
         loading,
         error
-    } = useAutoRefresh(loader);
+    } = useAutoRefresh(instructorService.getAll);
 
     const columns = [
         { key: "id", label: "ID" },

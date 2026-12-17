@@ -7,17 +7,11 @@ import { cupboardOneService } from "../services/cupboardService";
 import { useAutoRefresh } from "../hooks/useAutoRefresh";
 
 export default function CupboardOne() {
-
-    const loader = useCallback(
-        () => cupboardOneService.getAll(),
-        []
-    );
-
     const {
         data,
         loading,
         error
-    } = useAutoRefresh(loader);
+    } = useAutoRefresh(cupboardOneService.getAll);
 
     const columns = [
 

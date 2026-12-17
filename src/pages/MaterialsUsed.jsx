@@ -3,16 +3,11 @@ import DataTable from "../components/tables/DataTable";
 import { materialsService } from "../services/materialsService.js";
 import { useAutoRefresh } from "../hooks/useAutoRefresh";
 export default function CupboardOne() {
-    const loader = useCallback(
-        () => materialsService.getAll(),
-        []
-    );
-
     const {
         data,
         loading,
         error
-    } = useAutoRefresh(loader);
+    } = useAutoRefresh(materialsService.getAll);
 
     const columns = [
         { key: "id", label: "ID" },
